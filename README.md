@@ -1158,6 +1158,43 @@ export class TagListas {
 - `this.` = "deste componente". P/ usar uma variável da classe tem q colocar o `this.` antes
 - No `console.log`, a `,` separa o texto da variável (mostra os 2 c/ espaço no meio)
 
+### Array (o prédio)
+
+Se a variável é 1 caixinha, o **array** é um **prédio**: guarda várias informações, uma em cada **andar**.
+
+```typescript
+numeros: number[] = [1, 2, 3, 1000];                      // prédio de números
+localstrings: string[] = ["Marisa", "roberta", "carlos"]; // prédio de textos
+```
+
+- Os `[]` dps do tipo (`number[]`) dizem q é um prédio, ñ uma caixinha só.
+- Os valores ficam entre `[ ]`, separados por vírgula.
+- Pode começar vazio, `[]`, e colocar os dados dps.
+
+### Índice (o andar)
+
+Cada andar do prédio tem um nº, q se chama **índice**. E o 1º andar é o **0**, ñ o 1!
+
+```typescript
+console.log(this.numeros[0]);   // 1º andar: mostra o 1
+console.log(this.numeros[3]);   // 4º andar: mostra o 1000
+console.log(this.numeros[10]);  // andar q ñ existe: mostra undefined
+```
+
+| Andar (índice) | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| Valor | 1 | 2 | 3 | 1000 |
+
+> `undefined` quer dizer "ñ tem nada aqui". Aparece qdo pede um andar q o prédio ñ tem.
+
+### length (qtos andares)
+
+```typescript
+console.log(this.numeros.length);   // mostra 4
+```
+
+O `.length` diz qtos andares o prédio tem. Como começa no 0, o último andar é sempre o `length - 1`.
+
 ---
 
 ## Atalhos do VS Code

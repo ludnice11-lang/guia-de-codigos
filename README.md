@@ -1195,6 +1195,31 @@ console.log(this.numeros.length);   // mostra 4
 
 O `.length` diz qtos andares o prédio tem. Como começa no 0, o último andar é sempre o `length - 1`.
 
+### for c/ índice (subir andar por andar)
+
+```typescript
+for (let i: number = 0; i < this.numeros.length; i++) {
+  console.log("andar:", i, "valor:", this.numeros[i]);
+}
+```
+
+Dentro do `( )` tem 3 partes, separadas por `;`:
+
+1. `let i: number = 0` = cria o `i` (o andar) e começa no 0
+2. `i < this.numeros.length` = continua enquanto o andar for menor q o total de andares
+3. `i++` = sobe 1 andar a cada volta (`i++` é o msm q `i = i + 1`)
+
+Mostra no console:
+
+```text
+andar: 0 valor: 1
+andar: 1 valor: 2
+andar: 2 valor: 3
+andar: 3 valor: 1000
+```
+
+> **Diferença p/ o `for...of`:** o `for...of` dá só o valor. O `for` c/ índice dá o andar (`i`) e o valor (`this.numeros[i]`). Usa ele qdo precisar saber o nº do andar.
+
 ---
 
 ## Atalhos do VS Code

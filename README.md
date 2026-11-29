@@ -1220,6 +1220,39 @@ andar: 3 valor: 1000
 
 > **Diferença p/ o `for...of`:** o `for...of` dá só o valor. O `for` c/ índice dá o andar (`i`) e o valor (`this.numeros[i]`). Usa ele qdo precisar saber o nº do andar.
 
+### {{ }} (mostrar variável no HTML)
+
+```html
+<p>{{ numero }}</p>
+```
+
+As chaves duplas `{{ }}` pegam a variável do `.ts` e mostram o valor dela na página. Aqui aparece o `40`.
+
+> No HTML ñ precisa do `this.`, o Angular já sabe q é a variável do componente.
+
+### @for (repetir no HTML)
+
+```html
+<ul>
+  @for (item of numeros; track $index) {
+    <li>{{ item }}</li>
+  }
+</ul>
+```
+
+Lê assim: "p/ cada `item` do prédio `numeros`, cria um `li` c/ o valor dele". Aparece na página:
+
+- 1
+- 2
+- 3
+- 1000
+
+- `item` = o nome q eu dou p/ cada andar. Pode ser qqr nome (tipo `n` ou `valor`).
+- `track $index` = obrigatório no Angular. Ajuda ele a saber qual `li` é qual. O `$index` é o andar.
+- O q tá dentro do `{ }` se repete 1 vez p/ cada andar.
+
+> É igual ao `for...of`, mas no HTML. E ñ precisa do `createElement` nem do `appendChild`, o Angular faz sozinho.
+
 ---
 
 ## Atalhos do VS Code

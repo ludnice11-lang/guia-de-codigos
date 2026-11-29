@@ -1064,6 +1064,41 @@ for (let fruta of frutas) {
 }
 ```
 
+### localStorage (guardar no navegador)
+
+É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.
+
+```javascript
+localStorage.setItem("nome", "Ludnice");   // guarda "Ludnice" na gaveta "nome"
+
+let nome = localStorage.getItem("nome");   // pega o q tá na gaveta "nome"
+
+localStorage.removeItem("nome");           // esvazia a gaveta "nome"
+```
+
+- `setItem` = guarda
+- `getItem` = pega. Se a gaveta tá vazia, vem `null` (nada)
+- `removeItem` = apaga
+
+> **Atenção:** os dados ficam só **neste navegador, neste aparelho**. Se abrir o site no cel, ñ tem nada lá.
+
+### Guardar lista no localStorage (JSON)
+
+O localStorage só guarda **texto**. P/ guardar um array, tem q transformar em texto antes:
+
+```javascript
+let aulas = ["Matemática", "Português"];
+
+localStorage.setItem("aulas", JSON.stringify(aulas));        // array vira texto e guarda
+
+let aulasSalvas = JSON.parse(localStorage.getItem("aulas")); // texto volta a ser array
+```
+
+- `JSON.stringify` = transforma o array em texto
+- `JSON.parse` = transforma o texto de volta em array
+
+> **P/ ver a gaveta:** `F12`, aba **Application** (Aplicativo) e dps **Local Storage**. Lá aparece td q tá guardado.
+
 ---
 
 ## TypeScript e Angular

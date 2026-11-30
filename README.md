@@ -2,6 +2,19 @@
 
 Anotações, comandos e aprendizados durante meus estudos em Desenvolvimento de Software.
 
+## Sumário
+
+- [O q é cada coisa](#o-q-é-cada-coisa)
+- [Terminal e Navegação](#terminal-e-navegação)
+- [Ver o site no navegador](#ver-o-site-no-navegador)
+- [Git](#git)
+- [Markdown](#markdown)
+- [HTML](#html)
+- [CSS](#css)
+- [JavaScript](#javascript)
+- [TypeScript e Angular](#typescript-e-angular)
+- [Atalhos do VS Code](#atalhos-do-vs-code)
+
 ---
 
 ## O q é cada coisa

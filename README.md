@@ -359,6 +359,23 @@ Fica assim:
 [texto do link](https://www.github.com)
 ```
 
+### Link q pula p/ uma seção (sumário)
+
+```markdown
+- [Terminal e Navegação](#terminal-e-navegação)
+- [TypeScript e Angular](#typescript-e-angular)
+```
+
+O link vai p/ um título `##` do msm arquivo. P/ escrever o q vai no `( )`:
+
+1. Começa c/ `#`
+2. Copia o título td em minúscula
+3. Troca os espaços por `-`
+
+> Os acentos ficam (`navegação`). Sinais tipo `?`, `!` e `:` saem. Se o link ñ pular, confere se tá igualzinho ao título.
+
+> Criou uma seção nova c/ `##`? Coloca ela no sumário tb.
+
 ---
 
 ## HTML

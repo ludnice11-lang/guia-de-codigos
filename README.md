@@ -1064,6 +1064,139 @@ for (let fruta of frutas) {
 }
 ```
 
+### const
+
+```javascript
+const numeroWhatsapp = "351912345678";
+```
+
+Igual ao `let`, mas o valor ñ muda nunca. Usa `const` p/ o q é fixo e `let` p/ o q vai mudar.
+
+### Função sem nome (direto no clique)
+
+```javascript
+botaoMenu.addEventListener("click", function () {
+    console.log("clicou!");
+});
+```
+
+Em vez de criar a função antes c/ nome, escreve ela direto ali dentro. Bom qdo ela só é usada naquele lugar.
+
+### Pegar várias tags (querySelectorAll + forEach)
+
+```javascript
+const cartoes = document.querySelectorAll(".cartao");   // pega td q tem class="cartao"
+
+cartoes.forEach(function (cartao) {
+    console.log(cartao);   // roda 1 vez p/ cada cartão
+});
+```
+
+- `querySelectorAll` = pega td as tags iguais. Usa o msm jeito do CSS: `.` p/ class, `#` p/ id
+- `forEach` = "p/ cada um", faz o msm q o `for...of`
+
+> O `getElementById` pega só 1 tag (pelo id). O `querySelectorAll` pega várias.
+
+### Colocar e tirar class (classList)
+
+```javascript
+menu.classList.add("aberto");        // coloca a class
+menu.classList.remove("aberto");     // tira a class
+menu.classList.toggle("aberto");     // se ñ tem, coloca. Se tem, tira
+menu.classList.contains("aberto");   // pergunta se tem (true ou false)
+```
+
+O JS só troca a class, e quem muda o visual é o CSS:
+
+```css
+.menu { display: none; }          /* fechado */
+.menu.aberto { display: flex; }   /* c/ a class "aberto", aparece */
+```
+
+> É assim q funciona o menu ☰ do cel e os cartões q abrem e fecham.
+
+### Menu ☰ q abre e fecha
+
+```javascript
+botaoMenu.addEventListener("click", function () {
+    menu.classList.toggle("aberto");
+
+    if (menu.classList.contains("aberto")) {
+        botaoMenu.textContent = "✕";   // aberto: mostra o X p/ fechar
+    } else {
+        botaoMenu.textContent = "☰";   // fechado: volta o ☰
+    }
+});
+```
+
+### Formulário: pegar o q a pessoa escreveu
+
+```javascript
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();   // ñ deixa a página recarregar
+
+    const nome = document.getElementById("campo-nome").value;   // o q escreveu no campo
+    console.log(nome);
+});
+```
+
+- `"submit"` = qdo clica no botão de enviar do formulário
+- `preventDefault()` = o formulário recarrega a página sozinho, isso impede
+- `.value` = o q a pessoa escreveu ou escolheu no campo
+
+### Mandar p/ o WhatsApp
+
+```javascript
+let mensagem = "Olá, Ludnice! O meu nome é " + nome + ".\n";
+const link = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(mensagem);
+window.open(link, "_blank", "noopener");
+```
+
+- `\n` = pula linha dentro do texto
+- `encodeURIComponent` = arruma os espaços e acentos p/ poderem ir dentro de um link
+- `window.open` = abre o link numa aba nova (`_blank`)
+
+> O nº do WhatsApp vai só c/ nºs, sem espaço e sem `+`, c/ o código do país na frente (351 = Portugal, 55 = Brasil).
+
+### Botão q só aparece dps de rolar
+
+```javascript
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 400) {
+        botaoTopo.classList.add("visivel");     // desceu bastante: aparece
+    } else {
+        botaoTopo.classList.remove("visivel");  // perto do topo: some
+    }
+});
+```
+
+- `"scroll"` = toda vez q a pessoa rola a página
+- `window.scrollY` = qtos pixels a página já desceu
+
+### Guardar informação na tag (data-)
+
+```html
+<button class="botao-pais" data-pais="br">Brasil</button>
+```
+
+```javascript
+console.log(botao.dataset.pais);   // mostra "br"
+```
+
+Dá p/ inventar um atributo c/ `data-` + um nome. No JS, lê c/ `.dataset.` + o nome.
+
+### Ano automático
+
+```html
+<p>© <span id="ano"></span> Ludnice</p>
+```
+
+```javascript
+document.getElementById("ano").textContent = new Date().getFullYear();
+```
+
+`new Date().getFullYear()` = pega o ano de hj. Assim ñ precisa mudar o rodapé td ano.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

@@ -595,6 +595,47 @@ O q fica no `head` ñ aparece na tela, são informações p/ o navegador, o Goog
 - `textarea` = caixa grande, p/ várias linhas (`rows` = qtas linhas)
 - `type="submit"` = o botão q envia o formulário
 
+### Foto c/ legenda (figure)
+
+```html
+<figure>
+    <img src="imagens/bebe-chao.jpg" alt="Bebê deitado num tapete">
+    <figcaption>Bebê brincando livre no chão.</figcaption>
+</figure>
+```
+
+- `figure` = "moldura" q junta a foto e a legenda
+- `figcaption` = a legenda, o textinho embaixo da foto
+
+### Cartão (article)
+
+```html
+<article>
+    <h3>Emmi Pikler</h3>
+    <p>Pediatra húngara...</p>
+</article>
+```
+
+`article` = tag semântica p/ um bloco q faz sentido sozinho, tipo um cartão ou uma notícia.
+
+### Nome de livro (cite)
+
+```html
+<li>FALK, Judit. <cite>Abordagem Pikler: educação infantil</cite>. 2016.</li>
+```
+
+`cite` = marca o título de uma obra (livro, filme...). Aparece em itálico.
+
+### Fonte do Google Fonts
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap">
+```
+
+Vai no `head` e traz a fonte do site do Google Fonts. Dps usa no CSS normal: `font-family: "Baloo 2";`.
+
+> Outro jeito é baixar a fonte p/ pasta do site e usar o `@font-face` (ver no CSS). Aí o site ñ depende do Google.
+
 ---
 
 ## CSS
@@ -880,6 +921,52 @@ Cria colunas sozinho: cada uma c/ no mínimo 220px. Se a tela for pequena (cel),
 
 > O `@media` fica lá no final do CSS, p/ ganhar das regras de cima.
 
+### Flex 1 embaixo do outro
+
+```css
+.cartao {
+    display: flex;
+    flex-direction: column;   /* em vez de lado a lado, fica 1 embaixo do outro */
+}
+```
+
+### Grid c/ nº certo de colunas
+
+```css
+.fases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 colunas iguais */
+}
+
+.brincar {
+    grid-template-columns: 1fr 2fr;   /* 2 colunas: a 2ª é o dobro da 1ª */
+}
+
+.fases h2 {
+    grid-column: 1 / -1;   /* esse ocupa a linha td, de ponta a ponta */
+}
+```
+
+`fr` = pedaço do espaço q sobra. `1fr 2fr` = divide em 3 pedaços, 1 p/ 1ª coluna e 2 p/ 2ª.
+
+> No cel, troca no `@media` p/ `grid-template-columns: 1fr;`, aí fica 1 coluna só.
+
+### Cor da bolinha da lista (::marker)
+
+```css
+li::marker {
+    color: rgb(190, 100, 70);   /* pinta só a bolinha, ñ o texto */
+}
+```
+
+### Texto td em maiúscula
+
+```css
+text-transform: uppercase;
+```
+
+Ñ precisa escrever em maiúscula no HTML, o CSS muda sozinho.
+
 > No Angular, o `styles.css` vale p/ página td e o `app.css` só p/ o `app.html`.
 
 ---
@@ -893,6 +980,14 @@ JavaScript é o q dá ação p/ página. O arquivo termina em `.js` e é ligado 
 ```
 
 > Fica no final do `body` p/ página carregar 1º e o script rodar dps.
+
+Outro jeito é colocar no `head` c/ o `defer`:
+
+```html
+<script src="script.js" defer></script>
+```
+
+`defer` = "espera a página td carregar antes de rodar o script". Faz o msm q colocar no final do `body`.
 
 ### Console
 
@@ -1196,6 +1291,18 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 ```
 
 `new Date().getFullYear()` = pega o ano de hj. Assim ñ precisa mudar o rodapé td ano.
+
+### Subir suave até o topo
+
+```javascript
+botaoTopo.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+```
+
+- `scrollTo` = rola a página até um lugar
+- `top: 0` = lá em cima
+- `behavior: "smooth"` = devagar, sem pular
 
 ### localStorage (guardar no navegador)
 

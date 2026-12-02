@@ -1447,6 +1447,40 @@ let sorteado = Math.floor(Math.random() * 4);   // 0, 1, 2 ou 3
 
 > É o q o jogo usa p/ misturar as letras e os animais.
 
+### Cronômetro (setInterval)
+
+```javascript
+let tempoRestante = 10;
+
+function contarTempo() {
+    tempoRestante = tempoRestante - 1;
+    console.log("Tempo: " + tempoRestante);
+
+    if (tempoRestante === 0) {
+        clearInterval(cronometro);   // acabou: para o cronômetro
+    }
+}
+
+let cronometro = setInterval(contarTempo, 1000);   // roda contarTempo a cada 1 seg
+```
+
+- `setInterval` = roda a função **várias vezes**, sempre no msm tempo
+- `1000` = o tempo é em milissegundos. 1000 = 1 seg
+- `clearInterval(cronometro)` = para de repetir. Por isso guarda o `setInterval` numa variável, p/ dps saber qual parar
+
+> A função vai **sem** `()`, igual no `addEventListener`.
+
+### Esperar um pouco (setTimeout)
+
+```javascript
+let esperaProximo = setTimeout(proximaPergunta, 2000);   // espera 2 seg e roda 1 vez
+```
+
+- `setTimeout` = espera o tempo e roda a função **1 vez só**
+- `clearTimeout(esperaProximo)` = cancela antes de rodar
+
+> No jogo, o **Pausar** usa os 2: `clearInterval` p/ o tempo e `clearTimeout` p/ ñ pular p/ próxima pergunta.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

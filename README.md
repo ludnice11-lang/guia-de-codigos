@@ -1415,6 +1415,38 @@ ranking.sort(function (a, b) {
 
 `sort` = coloca em ordem. `b - a` = do maior p/ o menor. `a - b` = do menor p/ o maior.
 
+### Mexer no texto
+
+```javascript
+let nome = "  Ana  ";
+nome.trim();                        // "Ana" (tira os espaços do começo e do fim)
+
+"MA__CO".replace("_", "C");         // "MAC_CO" (troca só o 1º q achar)
+"MACACO".includes("_");             // tem "_"? false
+"URSO".split("");                   // ["U", "R", "S", "O"] (texto vira lista)
+["U", "R", "S", "O"].join(" ");     // "U R S O" (lista vira texto)
+```
+
+- `trim` = tira os espaços das pontas
+- `replace` = troca um pedaço por outro
+- `includes` = pergunta se tem aquele pedaço
+- `split("")` = separa letra por letra numa lista
+- `join(" ")` = junta a lista num texto, c/ espaço no meio
+
+> No jogo, `split("").join(" ")` faz o "MA__CO" virar "M A _ _ C O", c/ espaço entre as letras.
+
+### Sortear um nº
+
+```javascript
+let sorteado = Math.floor(Math.random() * 4);   // 0, 1, 2 ou 3
+```
+
+- `Math.random()` = nº quebrado aleatório, de 0 até quase 1
+- `* 4` = vai de 0 até quase 4
+- `Math.floor` = tira a vírgula (arredonda p/ baixo)
+
+> É o q o jogo usa p/ misturar as letras e os animais.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

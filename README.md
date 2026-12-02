@@ -1386,6 +1386,35 @@ if (nome === "") {
 }
 ```
 
+### Mexer na lista
+
+```javascript
+let letras = ["A", "B"];
+
+letras.push("C");          // põe no final: ["A", "B", "C"]
+letras.pop();              // tira o último: ["A", "B"]
+letras.includes("A");      // tem "A"? true
+letras.indexOf("B");       // em q andar tá o "B"? 1
+letras.slice(0, 5);        // cópia só do andar 0 até o 4 (os 5 primeiros)
+letras.slice();            // cópia da lista td
+```
+
+- `push` = põe no final
+- `pop` = tira o último (é o "Apagar" do jogo)
+- `includes` = pergunta se tem (`true` ou `false`)
+- `indexOf` = diz o andar. Se ñ tem, dá `-1`
+- `slice` = faz uma cópia, a lista de antes ñ muda
+
+### Ordenar a lista (sort)
+
+```javascript
+ranking.sort(function (a, b) {
+    return b.pontos - a.pontos;   // qm tem + pontos fica 1º
+});
+```
+
+`sort` = coloca em ordem. `b - a` = do maior p/ o menor. `a - b` = do menor p/ o maior.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

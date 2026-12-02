@@ -1334,6 +1334,119 @@ botaoTopo.addEventListener("click", function () {
 - `top: 0` = lá em cima
 - `behavior: "smooth"` = devagar, sem pular
 
+### Objeto (a ficha)
+
+Se a variável é 1 caixinha, o **objeto** é uma **ficha**: guarda várias informações sobre a msm coisa, cada uma c/ um nome.
+
+```javascript
+let animal = { emoji: "🐻", nome: "URSO", letra: "U" };
+
+console.log(animal.nome);    // URSO
+console.log(animal.emoji);   // 🐻
+```
+
+- Fica entre `{ }`
+- Cada informação é `nome: valor`, separadas por vírgula
+- P/ pegar uma, usa `.` + o nome dela
+
+### Lista de fichas (array de objetos)
+
+```javascript
+let animais = [
+    { emoji: "🐻", nome: "URSO", letra: "U" },
+    { emoji: "🐒", nome: "MACACO", letra: "M" }
+];
+
+console.log(animais[1].nome);   // MACACO
+```
+
+1º escolhe o andar (`[1]`), dps a informação da ficha (`.nome`).
+
+> É assim q o jogo das letras guarda os animais e o ranking (`{ nome: "Ana", pontos: 8 }`).
+
+### return (a função devolve um valor)
+
+```javascript
+function somar(a, b) {
+    return a + b;   // devolve o resultado
+}
+
+let total = somar(2, 3);   // total fica c/ 5
+```
+
+- `return` = a função entrega o resultado p/ qm chamou
+- Dps do `return` a função para, o q tá embaixo ñ roda
+
+Por isso dá p/ usar `return;` sozinho p/ parar a função no meio:
+
+```javascript
+if (nome === "") {
+    console.log("Escreva seu nome primeiro");
+    return;   // para aqui, ñ salva nada
+}
+```
+
+### Mexer na lista
+
+```javascript
+let letras = ["A", "B"];
+
+letras.push("C");          // põe no final: ["A", "B", "C"]
+letras.pop();              // tira o último: ["A", "B"]
+letras.includes("A");      // tem "A"? true
+letras.indexOf("B");       // em q andar tá o "B"? 1
+letras.slice(0, 5);        // cópia só do andar 0 até o 4 (os 5 primeiros)
+letras.slice();            // cópia da lista td
+```
+
+- `push` = põe no final
+- `pop` = tira o último (é o "Apagar" do jogo)
+- `includes` = pergunta se tem (`true` ou `false`)
+- `indexOf` = diz o andar. Se ñ tem, dá `-1`
+- `slice` = faz uma cópia, a lista de antes ñ muda
+
+### Ordenar a lista (sort)
+
+```javascript
+ranking.sort(function (a, b) {
+    return b.pontos - a.pontos;   // qm tem + pontos fica 1º
+});
+```
+
+`sort` = coloca em ordem. `b - a` = do maior p/ o menor. `a - b` = do menor p/ o maior.
+
+### Mexer no texto
+
+```javascript
+let nome = "  Ana  ";
+nome.trim();                        // "Ana" (tira os espaços do começo e do fim)
+
+"MA__CO".replace("_", "C");         // "MAC_CO" (troca só o 1º q achar)
+"MACACO".includes("_");             // tem "_"? false
+"URSO".split("");                   // ["U", "R", "S", "O"] (texto vira lista)
+["U", "R", "S", "O"].join(" ");     // "U R S O" (lista vira texto)
+```
+
+- `trim` = tira os espaços das pontas
+- `replace` = troca um pedaço por outro
+- `includes` = pergunta se tem aquele pedaço
+- `split("")` = separa letra por letra numa lista
+- `join(" ")` = junta a lista num texto, c/ espaço no meio
+
+> No jogo, `split("").join(" ")` faz o "MA__CO" virar "M A _ _ C O", c/ espaço entre as letras.
+
+### Sortear um nº
+
+```javascript
+let sorteado = Math.floor(Math.random() * 4);   // 0, 1, 2 ou 3
+```
+
+- `Math.random()` = nº quebrado aleatório, de 0 até quase 1
+- `* 4` = vai de 0 até quase 4
+- `Math.floor` = tira a vírgula (arredonda p/ baixo)
+
+> É o q o jogo usa p/ misturar as letras e os animais.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

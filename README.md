@@ -1842,6 +1842,37 @@ Igual ao `if` do JavaScript, mas no HTML: se for verdade, aparece o 1º `{ }`, s
 
 > O `@else` ñ é obrigatório. Sem ele, se ñ for verdade, ñ aparece nada.
 
+### Colocar class só às vezes: [class.]
+
+```html
+<button class="materia" [class.marcada]="estaSelecionada('Matemática')">Matemática</button>
+```
+
+```css
+.materia.marcada {
+  background: blue;   /* só fica azul qdo tem a class marcada */
+  color: white;
+}
+```
+
+- Se o q tá nas `" "` der `true`, o botão ganha a class `marcada`
+- Se der `false`, a class sai
+
+> É o msm q o `classList.toggle` do JavaScript, mas o Angular faz sozinho.
+
+### Mudar o estilo direto: [style.]
+
+```html
+<span [style.color]="'red'">Oi</span>
+
+<!-- c/ variável do .ts -->
+<button [style.color]="materia.cor">{{ materia.nome }}</button>
+```
+
+`[style.color]` = muda a `color` da tag. Dá p/ usar qqr propriedade do CSS: `[style.background]`, `[style.font-size]`...
+
+> Tudo q tá entre `[ ]` lê o q tá nas `" "` como código do `.ts`. Por isso um texto fixo vai c/ aspas simples dentro: `"'red'"`.
+
 ---
 
 ## Atalhos do VS Code

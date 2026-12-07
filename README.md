@@ -1873,6 +1873,46 @@ Igual ao `if` do JavaScript, mas no HTML: se for verdade, aparece o 1º `{ }`, s
 
 > Tudo q tá entre `[ ]` lê o q tá nas `" "` como código do `.ts`. Por isso um texto fixo vai c/ aspas simples dentro: `"'red'"`.
 
+### signal (variável q avisa a página)
+
+```typescript
+import { Component, signal } from '@angular/core';   // traz o signal
+
+export class Materias {
+  titulo = signal('Reforço Escolar');   // cria c/ o valor dentro do ( )
+
+  mudar() {
+    this.titulo.set('Aulas de Reforço');   // troca o valor
+  }
+}
+```
+
+```html
+<h1>{{ titulo() }}</h1>
+```
+
+- `signal` = uma variável q, qdo muda, a página muda sozinha
+- P/ **ler** o valor, usa `()`: `titulo()`
+- P/ **trocar** o valor, usa `.set()`
+
+> **Por isso o `()`!** Td vez q aparecer `quantidade()` ou `titulo()`, é um signal.
+
+### computed (valor q se calcula sozinho)
+
+```typescript
+import { Component, computed, signal } from '@angular/core';
+
+export class Materias {
+  selecionadas = signal(['Matemática', 'Português']);
+
+  quantidade = computed(() => this.selecionadas().length);   // 2
+}
+```
+
+`computed` = um valor q depende de outro signal. Qdo o `selecionadas` muda, o `quantidade` se calcula de novo sozinho.
+
+> O `() =>` é um jeito curto de escrever uma função. Lê assim: "faz isso: conta qtas tem".
+
 ---
 
 ## Atalhos do VS Code

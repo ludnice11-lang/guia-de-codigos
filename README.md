@@ -1670,6 +1670,44 @@ let aulasSalvas = JSON.parse(localStorage.getItem("aulas")); // texto volta a se
 
 > **P/ ver a gaveta:** `F12`, aba **Application** (Aplicativo) e dps **Local Storage**. Lá aparece td q tá guardado.
 
+### Salvar no Firebase (Firestore)
+
+O Firestore é organizado em **coleções** (tipo pastas) c/ **documentos** dentro (as fichas).
+
+```javascript
+bd.collection("notas").doc("maria").set({ texto: "Treinou bem hj" })
+    .then(function () {
+        alert("Guardado!");               // deu certo
+    })
+    .catch(function (erro) {
+        alert("Ñ deu p/ guardar.");       // deu erro (ex: sem internet)
+    });
+```
+
+- `bd` = a base de dados (foi criada no arquivo q liga o app ao Firebase)
+- `collection("notas")` = a pasta "notas"
+- `doc("maria")` = a ficha "maria" dentro dela
+- `set({ ... })` = guarda o objeto nessa ficha. Se já tinha, troca
+
+### Ler do Firebase
+
+```javascript
+bd.collection("notas").doc("maria").get()
+    .then(function (documento) {
+        if (documento.exists) {                       // a ficha existe?
+            console.log(documento.data().texto);      // .data() = o q tá na ficha
+        }
+    });
+```
+
+- `get()` = vai buscar a ficha
+- `.then` = "qdo chegar, faz isso"
+- `.catch` = "se der erro, faz isso"
+
+> **Pq o `.then`?** Guardar e buscar na internet demora um pouquinho. O `.then` espera a resposta chegar, e só dps roda o q tá dentro. Igual o `setTimeout`, q tb roda dps.
+
+> P/ usar, precisa criar o projeto no site do Firebase e colocar no `index.html` os `<script>` do Firebase, antes do `script.js`.
+
 ---
 
 ## TypeScript e Angular

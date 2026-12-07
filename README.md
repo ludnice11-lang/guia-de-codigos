@@ -1481,6 +1481,33 @@ let esperaProximo = setTimeout(proximaPergunta, 2000);   // espera 2 seg e roda 
 
 > No jogo, o **Pausar** usa os 2: `clearInterval` p/ o tempo e `clearTimeout` p/ ñ pular p/ próxima pergunta.
 
+### onclick (outro jeito de fazer o clique)
+
+```javascript
+botao.onclick = recomecar;   // qdo clicar, roda a função recomecar
+```
+
+Faz o msm q o `addEventListener("click", recomecar)`, mas é + curto.
+
+> Se a função precisa de um valor, coloca ela dentro de outra:
+>
+> ```javascript
+> botao.onclick = function () {
+>     escolherLetra("A");
+> };
+> ```
+
+### Esconder e mostrar (hidden)
+
+```javascript
+botao.hidden = true;    // esconde
+botao.hidden = false;   // mostra
+```
+
+É o jeito + fácil de fazer um botão sumir e aparecer, sem precisar de CSS.
+
+> No jogo, o botão **Pausar** fica escondido até começar a jogar.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

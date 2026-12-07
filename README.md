@@ -1508,6 +1508,42 @@ botao.hidden = false;   // mostra
 
 > No jogo, o botão **Pausar** fica escondido até começar a jogar.
 
+### Perguntar "Tem certeza?" (confirm)
+
+```javascript
+let confirmou = confirm("Tem certeza que quer zerar o ranking?");
+
+if (confirmou === true) {
+    localStorage.removeItem("rankingJogoDasLetras");   // só apaga se clicou em OK
+}
+```
+
+Abre uma janelinha c/ **OK** e **Cancelar**.
+
+- clicou em OK = `true`
+- clicou em Cancelar = `false`
+
+> Bom p/ antes de apagar alguma coisa.
+
+### Repetir enquanto for verdade (while)
+
+```javascript
+let tamanhoLetra = 30;
+
+while (tamanhoLetra > 12) {
+    tamanhoLetra = tamanhoLetra - 1;   // diminui 1 a cada volta
+}
+```
+
+Lê assim: "enquanto o q tá no `( )` for verdade, repete o q tá no `{ }`".
+
+- O `for` é qdo sabe qtas vezes vai repetir
+- O `while` é qdo ñ sabe, só sabe qdo tem q parar
+
+> **Cuidado:** algo dentro do `{ }` tem q mudar, senão nunca para e a página trava!
+
+> No jogo, o `while` diminui a letra do nome do animal até ele caber na linha.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

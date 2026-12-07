@@ -1730,6 +1730,46 @@ bd.collection("notas").doc("maria").get()
 
 > P/ usar, precisa criar o projeto no site do Firebase e colocar no `index.html` os `<script>` do Firebase, antes do `script.js`.
 
+### Login do Firebase: criar conta, entrar e sair
+
+```javascript
+// criar conta nova
+auth.createUserWithEmailAndPassword(email, senha);
+
+// entrar
+auth.signInWithEmailAndPassword(email, senha)
+    .then(function () {
+        alert("Entrou!");
+    })
+    .catch(function () {
+        alert("E-mail ou senha errados.");
+    });
+
+// sair
+auth.signOut();
+```
+
+- `auth` = o login do Firebase (foi criado no arquivo q liga o app ao Firebase)
+- O Firebase guarda as senhas sozinho, de um jeito seguro. Eu ñ preciso guardar senha nenhuma
+
+> A senha tem q ter no mínimo 6 letras/nºs, senão o Firebase ñ aceita.
+
+### Lembrar qm já entrou
+
+```javascript
+auth.onAuthStateChanged(function (pessoa) {
+    if (pessoa) {
+        console.log("Já tá logado");   // mostra o app
+    } else {
+        console.log("Ninguém entrou");  // mostra a tela de login
+    }
+});
+```
+
+O Firebase lembra sozinho qm entrou, msm fechando o app. O `onAuthStateChanged` avisa, ao abrir a página, se tem alguém logado.
+
+- `pessoa` = qm tá logado. Se ninguém tá, vem `null` (nada), e aí cai no `else`
+
 ---
 
 ## TypeScript e Angular

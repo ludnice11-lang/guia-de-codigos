@@ -670,6 +670,56 @@ Vai no `head` e traz a fonte do site do Google Fonts. Dps usa no CSS normal: `fo
 
 > Outro jeito é baixar a fonte p/ pasta do site e usar o `@font-face` (ver no CSS). Aí o site ñ depende do Google.
 
+### Virar app no cel (PWA): o manifest
+
+O `manifest.json` é a "identidade" do app: nome, ícones e cores.
+
+```json
+{
+  "name": "Meu Treino",
+  "short_name": "Meu Treino",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e8f1fc",
+  "theme_color": "#1f6fd1",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
+```
+
+- `name` = nome do app. `short_name` = nome curto, embaixo do ícone
+- `start_url` = qual página abre 1º
+- `display: "standalone"` = abre sem a barra do navegador, parece app
+- `theme_color` = cor da barrinha lá de cima do cel
+- `icons` = os ícones, em 2 tamanhos (192 e 512)
+
+No `head` do HTML:
+
+```html
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icones/icone-192.png">   <!-- ícone p/ iPhone -->
+```
+
+### Virar app no cel (PWA): o ajudante
+
+O cel só deixa instalar se o site tiver um "ajudante" (o **service worker**), num arquivo `sw.js`. Ele trabalha por trás e guarda uma cópia do site, p/ abrir + rápido e funcionar sem internet.
+
+No `script.js`, liga o ajudante:
+
+```javascript
+if ("serviceWorker" in navigator) {        // o navegador conhece o ajudante?
+    navigator.serviceWorker.register("sw.js");   // liga o sw.js
+}
+```
+
+> O `sw.js` é + complicado, normalmente eu copio um pronto e só troco a lista de arquivos.
+
+> **No Angular é + fácil:** no terminal, dentro da pasta do projeto, `ng add @angular/pwa`. Ele cria o manifest, os ícones e o ajudante sozinho.
+
+> Só dá p/ instalar c/ o site no ar (c/ `https://`), ou no `localhost`.
+
 ---
 
 ## CSS

@@ -1768,6 +1768,50 @@ Lê assim: "p/ cada `item` do prédio `numeros`, cria um `li` c/ o valor dele". 
 
 > É igual ao `for...of`, mas no HTML. E ñ precisa do `createElement` nem do `appendChild`, o Angular faz sozinho.
 
+### Várias páginas (rotas)
+
+No `app.routes.ts` fica a lista de qual página aparece em cada endereço:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: Materias },               // página inicial
+  { path: 'calendario', component: Calendario },   // localhost:4200/calendario
+  { path: 'professora', component: Professora },   // localhost:4200/professora
+];
+```
+
+- `path` = o final do endereço. `''` (vazio) = a página inicial
+- `component` = qual componente aparece ali
+
+> Cada página é um componente, criado c/ `ng g c pages/calendario`. Lembra de importar ele lá em cima no `app.routes.ts`.
+
+No `app.html`, o `<router-outlet />` é o "espaço" onde a página aparece:
+
+```html
+<header>...</header>   <!-- aparece em td página -->
+
+<main>
+  <router-outlet />    <!-- aqui o Angular troca as páginas -->
+</main>
+
+<footer>...</footer>   <!-- aparece em td página -->
+```
+
+### Menu q troca de página (routerLink)
+
+```html
+<nav class="menu">
+  <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Matérias</a>
+  <a routerLink="/calendario" routerLinkActive="ativo">Calendário</a>
+</nav>
+```
+
+- `routerLink` = no lugar do `href`. Troca de página sem recarregar o site
+- `routerLinkActive="ativo"` = coloca a class `ativo` no link da página q tá aberta (p/ pintar de outra cor no CSS)
+- `{ exact: true }` = só no link da página inicial. Sem ele, o "Matérias" fica sempre ativo, pq td endereço começa c/ `/`
+
+> P/ funcionar, no `app.ts` tem q pôr `RouterLink` e `RouterLinkActive` no `imports`.
+
 ---
 
 ## Atalhos do VS Code

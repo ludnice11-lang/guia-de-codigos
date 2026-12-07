@@ -1849,6 +1849,41 @@ No `app.html`, o `<router-outlet />` é o "espaço" onde a página aparece:
 
 > P/ funcionar, no `app.ts` tem q pôr `RouterLink` e `RouterLinkActive` no `imports`.
 
+### Mudar de página pelo código (router.navigate)
+
+```typescript
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+
+export class Login {
+  private router = inject(Router);   // o Router é qm muda de página
+
+  enviar() {
+    this.router.navigate(['/cliente']);   // vai p/ página do cliente
+  }
+}
+```
+
+O `routerLink` é qdo a pessoa clica num link. O `router.navigate` é qdo o **código** decide ir p/ outra página, tipo dps de fazer o login.
+
+- `inject(Router)` = traz o Router p/ dentro do componente
+- `navigate(['/cliente'])` = vai p/ esse endereço. O endereço vai dentro de `[ ]`
+
+### Endereço q ñ existe (**)
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: Login },
+  { path: 'cliente', component: Cliente },
+  { path: '**', redirectTo: '' },   // qqr outro endereço: volta p/ o início
+];
+```
+
+- `**` = "qqr outro endereço", q ñ tá na lista
+- `redirectTo: ''` = manda p/ página inicial
+
+> Tem q ser sempre o **último** da lista. O Angular lê de cima p/ baixo e o `**` aceita td, então o q tiver embaixo dele nunca é lido.
+
 ### Clique no Angular: (click)
 
 ```html

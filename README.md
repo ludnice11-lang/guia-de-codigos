@@ -172,6 +172,28 @@ Cria a pasta do projeto já c/ td do Angular dentro.
 
 > **Importante:** 1º cria o projeto c/ `ng new` no terminal, dps entra na pasta (`cd nome-do-projeto`) e abre no VS Code (`code .`). Se abrir uma pasta vazia no VS Code antes, ela ñ vira Angular sozinha.
 
+### Entrar no Firebase pelo terminal
+
+```bash
+firebase login
+```
+
+Abre o navegador p/ entrar c/ a conta do Google. Só precisa fazer 1 vez no computador.
+
+> Se o terminal disser q ñ conhece o `firebase`, instala antes (1 vez só): `npm install -g firebase-tools`. O `-g` instala p/ td o computador, ñ só p/ aquele projeto.
+
+### Pôr o app no ar c/ o Firebase
+
+```bash
+firebase deploy
+```
+
+Manda os arquivos do app p/ internet, e ele fica num endereço tipo `https://nome-do-projeto.web.app`. Td vez q mudar alguma coisa, roda de novo p/ atualizar.
+
+> O terminal tem q estar dentro da pasta do projeto, onde tá o `firebase.json` (o arquivo q diz ao Firebase o q enviar).
+
+> **Ñ confundir:** o `git push` manda p/ o **GitHub** (guarda o código). O `firebase deploy` manda p/ o **Firebase** (põe o app no ar). São 2 coisas diferentes!
+
 ---
 
 ## Ver o site no navegador

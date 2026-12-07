@@ -33,6 +33,10 @@ Anotações, comandos e aprendizados durante meus estudos em Desenvolvimento de 
 - **Live Server**: extensão do VS Code q abre o site no navegador e atualiza sozinho qdo salva.
 - **GitHub Pages**: parte do GitHub q coloca o site no ar, c/ um endereço p/ qqr pessoa abrir.
 - **GitHub Actions (o robô)**: robô do GitHub q faz tarefas sozinho. No meu portfólio, td vez q dou `git push`, ele monta o site e publica no GitHub Pages. As ordens dele ficam no arquivo `.github/workflows/deploy.yml`. (Pq precisa dele: o navegador ñ entende Angular. Qdo o projeto é Angular e vai p/ o ar, ele tem q ser traduzido antes p/ HTML, CSS e JavaScript normais, c/ o `ng build`. O robô faz essa tradução e publica sozinho. Site só c/ HTML e CSS ñ precisa de tradução.)
+- **PWA**: site q dá p/ **instalar no cel**, como se fosse um app. Ganha um ícone na tela, abre sem a barra do navegador e pode funcionar sem internet. Fiz assim o reforço escolar, o salão e o ginásio.
+- **Firebase**: serviço do Google q guarda os dados do app **na internet**. Tem o **Authentication** (contas e senhas, o login) e o **Firestore** (a base de dados, onde ficam as informações). Usei no ginásio.
+
+> **localStorage x Firebase:** o localStorage guarda só no navegador daquele aparelho. O Firebase guarda na internet, então a informação aparece p/ td mundo, em qqr aparelho. P/ um app de marcação de verdade, c/ aluno e professor, precisa de algo tipo o Firebase.
 
 ### Arquivos de um projeto Angular
 

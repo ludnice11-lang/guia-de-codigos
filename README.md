@@ -1913,6 +1913,46 @@ export class Materias {
 
 > O `() =>` é um jeito curto de escrever uma função. Lê assim: "faz isso: conta qtas tem".
 
+### Ligar o campo a uma variável: [(ngModel)]
+
+```html
+<input name="nome" type="text" [(ngModel)]="nome">
+<p>Olá, {{ nome }}</p>
+```
+
+```typescript
+import { FormsModule } from '@angular/forms';   // traz o ngModel
+
+@Component({
+  imports: [FormsModule],   // sem isso o ngModel ñ funciona
+  ...
+})
+export class Login {
+  nome = '';   // começa vazio
+}
+```
+
+O q a pessoa escreve no campo vai direto p/ variável `nome`, sem precisar de `.value`. E se a variável mudar no `.ts`, o campo muda tb.
+
+- O `[( )]` tem esse formato pq vai p/ os 2 lados: do campo p/ variável e da variável p/ o campo
+- O `name` é obrigatório qdo o campo tá dentro de um `form`
+- Funciona tb c/ `select` e `textarea`
+
+> `type="password"` = o campo da senha, q mostra bolinhas em vez das letras.
+
+### Enviar o formulário: (ngSubmit)
+
+```html
+<form (ngSubmit)="enviar()">
+  <input name="nome" [(ngModel)]="nome" required>
+  <button type="submit">Entrar</button>
+</form>
+```
+
+Qdo clica no botão `submit`, roda a função `enviar()` do `.ts`.
+
+> É o `"submit"` + `preventDefault()` do JavaScript, mas o Angular já ñ deixa a página recarregar sozinho.
+
 ---
 
 ## Atalhos do VS Code

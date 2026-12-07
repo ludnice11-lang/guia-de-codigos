@@ -1544,6 +1544,43 @@ Lê assim: "enquanto o q tá no `( )` for verdade, repete o q tá no `{ }`".
 
 > No jogo, o `while` diminui a letra do nome do animal até ele caber na linha.
 
+### if curto (? :)
+
+```javascript
+let titulo = modoCadastro ? "Criar conta" : "Entrar";
+```
+
+Lê assim: "`modoCadastro` é verdade? Se sim, `"Criar conta"`. Se ñ, `"Entrar"`".
+
+- `?` = "se for verdade"
+- `:` = "se ñ"
+
+É o msm q:
+
+```javascript
+let titulo;
+if (modoCadastro) {
+    titulo = "Criar conta";
+} else {
+    titulo = "Entrar";
+}
+```
+
+> Bom p/ escolher entre 2 coisas numa linha só. No Angular, funciona dentro das `{{ }}`: `<h2>{{ modoCadastro() ? 'Criar conta' : 'Entrar' }}</h2>`
+
+### O contrário (!)
+
+```javascript
+let estudando = true;
+
+!estudando;               // false (o contrário de true)
+estudando = !estudando;   // troca: se era true vira false, se era false vira true
+```
+
+O `!` vira o contrário: `true` vira `false` e `false` vira `true`.
+
+> No salão, o botão "Entrar / Criar conta" usa isso p/ trocar de um p/ outro a cada clique.
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

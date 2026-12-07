@@ -1812,6 +1812,36 @@ No `app.html`, o `<router-outlet />` é o "espaço" onde a página aparece:
 
 > P/ funcionar, no `app.ts` tem q pôr `RouterLink` e `RouterLinkActive` no `imports`.
 
+### Clique no Angular: (click)
+
+```html
+<button (click)="alternar('Matemática')">Matemática</button>
+```
+
+```typescript
+alternar(materia: string) {
+  console.log("clicou em " + materia);
+}
+```
+
+Qdo clica no botão, roda a função `alternar` q tá no `.ts`.
+
+> No Angular ñ precisa de `getElementById` nem de `addEventListener`. É só colocar o `(click)` direto na tag. Aqui a função vai **c/** `()`.
+
+### Mostrar ou ñ no HTML: @if
+
+```html
+@if (quantidade === 0) {
+  <p>Nenhuma matéria escolhida ainda.</p>
+} @else {
+  <p>Vc escolheu {{ quantidade }} matérias.</p>
+}
+```
+
+Igual ao `if` do JavaScript, mas no HTML: se for verdade, aparece o 1º `{ }`, se ñ, aparece o do `@else`.
+
+> O `@else` ñ é obrigatório. Sem ele, se ñ for verdade, ñ aparece nada.
+
 ---
 
 ## Atalhos do VS Code

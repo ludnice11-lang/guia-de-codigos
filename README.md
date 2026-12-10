@@ -1694,6 +1694,37 @@ if (musica !== null) {
 
 > Parecido c/ o `undefined`, mas o `undefined` é qdo ninguém colocou nada, e o `null` é qdo **eu** coloquei "nada".
 
+### Música de fundo
+
+```javascript
+let musica = new Audio("sons/musica.mp3");   // prepara a música
+
+musica.loop = true;    // repete sem parar
+musica.volume = 0.3;   // volume: 0 = mudo, 1 = máximo
+
+musica.play();    // toca
+musica.pause();   // pausa
+```
+
+> O navegador **ñ deixa** a música tocar sozinha qdo a página abre. Tem q ser dps de um clique, por isso o `play()` vai dentro da função do botão **Iniciar**.
+
+> No jogo, dps eu troquei p/ outro jeito, o **Web Audio**, mas ele é bem + complicado. P/ começar, o `new Audio` é suficiente.
+
+### Pausar qdo a pessoa sai da página
+
+```javascript
+document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+        musica.pause();   // saiu da aba ou minimizou: pausa
+    } else {
+        musica.play();    // voltou: toca de novo
+    }
+});
+```
+
+- `"visibilitychange"` = acontece qdo a página some ou aparece (trocou de aba, minimizou, bloqueou o cel...)
+- `document.hidden` = `true` se a página tá escondida
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

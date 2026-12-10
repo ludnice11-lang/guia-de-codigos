@@ -1657,6 +1657,43 @@ O `!` vira o contrário: `true` vira `false` e `false` vira `true`.
 
 > No salão, o botão "Entrar / Criar conta" usa isso p/ trocar de um p/ outro a cada clique.
 
+### E (&&) e OU (||)
+
+Servem p/ juntar 2 perguntas num `if` só.
+
+```javascript
+// || = OU: basta 1 ser verdade
+if (podeResponder === false || emPausa === true) {
+    return;   // ñ pode responder OU tá pausado: ignora o clique
+}
+
+// && = E: as 2 têm q ser verdade
+if (idade >= 18 && estudando === true) {
+    console.log("adulta e estudando");
+}
+```
+
+| Sinal | Lê assim | Qdo dá verdade |
+| --- | --- | --- |
+| `&&` | E | só se as 2 forem verdade |
+| `\|\|` | OU | se pelo menos 1 for verdade |
+
+> O `|` é a tecla da barra em pé. No teclado PT, fica junto c/ o `\`, à esquerda do `1` (c/ `Shift`).
+
+### null (nada)
+
+```javascript
+let musica = null;   // começa sem nada dentro
+
+if (musica !== null) {
+    console.log("já tem música");
+}
+```
+
+`null` = "ñ tem nada aqui", de propósito. Usa qdo a variável vai ganhar um valor só dps.
+
+> Parecido c/ o `undefined`, mas o `undefined` é qdo ninguém colocou nada, e o `null` é qdo **eu** coloquei "nada".
+
 ### localStorage (guardar no navegador)
 
 É uma "gaveta" do navegador q guarda informação c/ um nome (a **chave**). Ñ some qdo recarrega a página nem qdo fecha o navegador.

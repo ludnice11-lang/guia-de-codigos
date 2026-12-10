@@ -2247,6 +2247,54 @@ Qdo clica no botão `submit`, roda a função `enviar()` do `.ts`.
 
 > É o `"submit"` + `preventDefault()` do JavaScript, mas o Angular já ñ deixa a página recarregar sozinho.
 
+### Service (dados q várias páginas usam)
+
+Cada página (componente) tem as variáveis dela, e uma página ñ vê as da outra. Qdo 2 páginas precisam dos **msms dados**, eles ficam num **service**: um arquivo só p/ guardar os dados e as funções q mexem neles.
+
+```bash
+ng generate service services/agendamento
+```
+
+Cria o arquivo `services/agendamento.ts` dentro do `src/app`. Jeito curto: `ng g s services/agendamento`.
+
+```typescript
+import { Service, signal } from '@angular/core';
+
+@Service()
+export class Agendamento {
+  materiasEscolhidas = signal<string[]>([]);   // lista de matérias, começa vazia
+
+  marcar(materia: string) {
+    this.materiasEscolhidas.update((lista) => [...lista, materia]);   // põe no final
+  }
+}
+```
+
+> Em projetos c/ Angular + antigo, em vez de `@Service()` aparece `@Injectable({ providedIn: 'root' })`. Os 2 fazem a msm coisa: existe **1 cópia só** do service, e td as páginas veem os msms dados.
+
+> `signal<string[]>([])` = o `<string[]>` diz o tipo do q vai dentro do signal (lista de textos).
+
+> `[...lista, materia]` = copia a lista td e põe a `materia` no final.
+
+### Usar o service numa página (inject)
+
+```typescript
+import { Component, inject } from '@angular/core';
+import { Agendamento } from '../../services/agendamento';   // traz o service
+
+export class Materias {
+  agendamento = inject(Agendamento);   // pega o service
+
+  escolher() {
+    this.agendamento.marcar('Matemática');   // usa a função dele
+  }
+}
+```
+
+`inject(Agendamento)` = traz o service p/ dentro da página. Se a página Matérias marca uma matéria, a página Calendário já vê, pq as 2 usam o msm service.
+
+> É o msm `inject` do `inject(Router)`. O Router tb é um service, só q já vem pronto no Angular.
+
 ---
 
 ## Atalhos do VS Code
